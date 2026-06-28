@@ -9,6 +9,7 @@ import 'screens/search_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/face_verification_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/history_screen.dart';
 
 List<CameraDescription> cameras = [];
 
@@ -72,10 +73,13 @@ class _BottomNavAppState extends State<BottomNavApp>
 
     // Pass user model to all screens that need it
     _screens = [
-      HomeScreen(),
-      SearchScreen(),
+      HomeScreen(
+        user: widget.user,
+        onMarkAttendance: () => setState(() => _currentIndex = 2),
+      ),
+      SearchScreen(user: widget.user),
       FaceVerificationPage(user: widget.user),
-      ProfileScreen(),
+      ProfileScreen(user: widget.user),
     ];
   }
 
@@ -266,7 +270,15 @@ class _BottomNavAppState extends State<BottomNavApp>
                         ListTile(
                           leading: const Icon(Icons.history),
                           title: const Text("History"),
-                          onTap: () {},
+                          onTap: () {
+                            _toggleDrawer();
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => HistoryScreen(user: widget.user),
+                              ),
+                            );
+                          },
                         ),
                         ListTile(
                           leading: const Icon(Icons.logout, color: Colors.red),
